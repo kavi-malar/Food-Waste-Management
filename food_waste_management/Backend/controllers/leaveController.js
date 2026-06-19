@@ -1,4 +1,4 @@
-const LeaveReport = require("../models/leaveReport");
+const LeaveReport = require("../models/LeaveReport"); // FIXED: was lowercase 'leaveReport' — crashes on Linux
 
 // Student applies for leave
 exports.createLeave = async (req, res) => {

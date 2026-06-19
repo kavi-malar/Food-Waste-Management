@@ -17,7 +17,7 @@ const studentSchema = new mongoose.Schema({
     not_reported_count:{type:Number,default:0},
     warning_level:{
         type:String,
-        enum:["none","warning","counsellor"],
+        enum:["none","yellow","orange","red"], // FIX: aligned with values written by mark-no-shows route
         default:"none"
     }
 });

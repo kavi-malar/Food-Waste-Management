@@ -10,15 +10,17 @@ app.use(cors());
 // Routes
 app.use("/auth", require("./routes/authRoutes"));
 app.use("/students", require("./routes/studentRoutes"));
-app.use("/hostels", require("./routes/hostelRoutes"));
+app.use("/hostels", require("./routes/HostelRoutes")); // FIX: was lowercase 'hostelRoutes' — crashes on Linux (case-sensitive FS)
 app.use("/menus", require("./routes/menuRoutes"));
 app.use("/waste", require("./routes/wasteRoutes"));
 app.use("/leaves", require("./routes/leaveRoutes"));
 app.use("/analytics", require("./routes/analyticsRoutes"));
 app.use("/admin", require("./routes/adminRoutes"));
 app.use("/notifications", require("./routes/Notificationroutes"));
+app.use("/cron", require("./routes/cronRoutes")); // NEW: GET /cron/status, POST /cron/test-run
 
-require("./utils/autoNoShowJob");
+// autoNoShowJob is loaded via cronRoutes.js (which needs its exports) — requiring it
+// again here would be redundant since Node caches the module either way.
 require("./utils/autoNotReportedJob"); // FIX: was never imported — this cron job never ran before
 
 mongoose.connect(process.env.MONGO_URI)
